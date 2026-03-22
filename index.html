@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz da Iara</title>
+  <style>
+    body { font-family: Arial; background: #0a1a2f; color: white; text-align: center; }
+    .container { max-width: 700px; margin: auto; }
+    button { padding: 10px; margin-top: 10px; cursor: pointer; }
+    input { padding: 10px; }
+    #texto { margin-top: 20px; text-align: justify; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz sobre o mito da Iara</h1>
+    <input id="nome" placeholder="Digite seu nome" />
+    <button onclick="iniciarQuiz()">Começar</button>
+
+    <div id="texto" style="display:none">
+      <h3>Leia antes de começar:</h3>
+      <p>
+        Iara, também conhecida como Mãe d’Água, é uma figura do folclore brasileiro de origem indígena.
+        Segundo a lenda, ela era uma guerreira muito habilidosa que despertou inveja de seus irmãos.
+        Após ser atacada por eles, Iara reagiu e acabou sendo punida por seu pai, que a lançou ao rio.
+        Os peixes a salvaram e a transformaram em uma sereia.
+
+        Com o tempo, Iara passou a viver nos rios da Amazônia, usando sua beleza e seu canto hipnotizante
+        para atrair homens. Aqueles que a seguiam desapareciam ou eram levados para o fundo das águas.
+        Em algumas versões, eles voltavam dias depois, completamente alterados.
+
+        A lenda mistura elementos indígenas com influências europeias, como o mito das sereias.
+        Iara é vista tanto como uma figura perigosa quanto como um símbolo da força feminina e da natureza.
+      </p>
+    </div>
+
+    <div id="quiz" style="display:none"></div>
+    <div id="resultado"></div>
+  </div>
+
+<script>
+const palavrasProibidas = ["palavrão1","palavrão2","xxx","merda","porra"];
+
+const perguntas = [
+  { pergunta: "Qual foi a origem da transformação de Iara em sereia?", opcoes: ["Magia de uma bruxa","Castigo do pai após atacar os irmãos","Maldição de um deus"], correta: 1 },
+  { pergunta: "O que motivou o conflito entre Iara e seus irmãos?", opcoes: ["Disputa por território","Inveja por sua habilidade","Amor proibido"], correta: 1 },
+  { pergunta: "Quem salvou Iara após ela ser jogada no rio?", opcoes: ["Espíritos da floresta","Peixes","Um pajé"], correta: 1 },
+  { pergunta: "Qual característica é usada por Iara para atrair suas vítimas?", opcoes: ["Força física","Canto hipnotizante","Velocidade"], correta: 1 },
+  { pergunta: "O que geralmente acontece com aqueles que seguem Iara?", opcoes: ["Ficam ricos","Desaparecem ou enlouquecem","Viram guerreiros"], correta: 1 },
+  { pergunta: "Qual região brasileira está mais associada à lenda da Iara?", opcoes: ["Sul","Amazônia","Nordeste"], correta: 1 },
+  { pergunta: "A lenda da Iara apresenta influência de qual cultura além da indígena?", opcoes: ["Asiática","Europeia","Africana"], correta: 1 },
+  { pergunta: "Como alguns homens retornam após o encontro com Iara?", opcoes: ["Normais","Doentes fisicamente apenas","Mentalmente alterados"], correta: 2 },
+  { pergunta: "Iara pode ser interpretada simbolicamente como o quê?", opcoes: ["Apenas um monstro","Força feminina e natureza","Deusa da guerra"], correta: 1 },
+  { pergunta: "Outro nome pelo qual Iara é conhecida é:", opcoes: ["Rainha do Mar","Mãe d’Água","Senhora da Terra"], correta: 1 }
+];
+
+let atual = 0;
+let acertos = 0;
+
+function iniciarQuiz() {
+  const nome = document.getElementById("nome").value.toLowerCase();
+
+  if (!nome) {
+    alert("Digite um nome!");
+    return;
+  }
+
+  for (let palavra of palavrasProibidas) {
+    if (nome.includes(palavra)) {
+      alert("Nome impróprio!");
+      return;
+    }
+  }
+
+  document.getElementById("texto").style.display = "block";
+  document.getElementById("quiz").style.display = "block";
+  mostrarPergunta();
+}
+
+function mostrarPergunta() {
+  const q = perguntas[atual];
+  const div = document.getElementById("quiz");
+
+  div.innerHTML = `<h3>${q.pergunta}</h3>`;
+
+  q.opcoes.forEach((opcao, index) => {
+    div.innerHTML += `<button onclick="responder(${index})">${opcao}</button><br>`;
+  });
+}
+
+function responder(index) {
+  if (index === perguntas[atual].correta) {
+    acertos++;
+  }
+
+  atual++;
+
+  if (atual < perguntas.length) {
+    mostrarPergunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado() {
+  let classificacao = "";
+
+  if (acertos <= 3) classificacao = "Iniciante";
+  else if (acertos <= 7) classificacao = "Intermediário";
+  else classificacao = "Especialista na lenda da Iara";
+
+  document.getElementById("quiz").innerHTML = "";
+  document.getElementById("resultado").innerHTML = `
+    <h2>Você acertou ${acertos} de 10</h2>
+    <h3>Classificação: ${classificacao}</h3>
+  `;
+}
+</script>
+</body>
+</html>
